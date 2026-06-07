@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>𝐁𝟕𝐑 𝐃𝐄𝐕 • 𝐖𝐇𝐀𝐓𝐒𝐀𝐏𝐏</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- طبقات الخلفية -->
+    <div class="hero-bg" style="background-image: url('https://raw.githubusercontent.com/B7R-X/UPLOADS-B7R/main/uploads/wrmH2.jpeg');"></div>
+    <div class="overlay-dark"></div>
+    <div class="gradient-overlay"></div>
+    <canvas id="matrixCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+    <canvas id="waveCanvas"></canvas>
+    <div class="color-overlay"></div>
+    <div class="noise-overlay"></div>
+    <div class="grid-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- الصوت -->
+    <audio id="clickSound" src="https://raw.githubusercontent.com/B7R-X/UPLOADS-B7R/main/uploads/AWonk.mpeg" preload="auto"></audio>
+
+    <div class="container">
+        <!-- ========== البطاقة الشخصية ========== -->
+        <section class="profile-section">
+            <div class="profile-card glass-card">
+                <div class="profile-glow"></div>
+                <div class="profile-image-wrapper">
+                    <div class="profile-ring"></div>
+                    <div class="profile-ring-second"></div>
+                    <div class="profile-ring-third"></div>
+                    <img src="https://raw.githubusercontent.com/B7R-X/UPLOADS-B7R/main/uploads/wrmH2.jpeg" alt="𝐁𝟕𝐑" class="profile-image">
+                </div>
+                <div class="profile-name-wrapper">
+                    <h1 class="profile-name">𝐁𝟕𝐑ｼ</h1>
+                </div>
+                <p class="profile-title"> 🌾Full Stack Web | Bot Engineer</p>
+                <p class="profile-bio">"🧸𝐆𝐫𝐞𝐚𝐭 𝐈𝐝𝐞𝐚𝐬 𝐒𝐭𝐚𝐫𝐭 𝐖𝐢𝐭𝐡 𝐀 𝐂𝐚𝐥𝐦 𝐌𝐢𝐧𝐝."</p>
+                <div class="profile-badges">
+                    <span class="badge click-sound"><i class="fas fa-check-circle"></i> 𝐖𝐎𝐑𝐊</span>
+                    <span class="badge click-sound"><i class="fas fa-terminal"></i> 𝐂𝐎𝐃𝐈𝐍𝐆</span>
+                    <span class="badge click-sound"><i class="fas fa-rocket"></i> 𝐅𝐀𝐒𝐓</span>
+                    <span class="badge click-sound"><i class="fas fa-crown"></i> 𝐄𝐗𝐏𝐄𝐑𝐓</span>
+                </div>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/212726315195" class="contact-btn whatsapp-btn click-sound"><i class="fab fa-whatsapp"></i>𝐖𝐇𝐀𝐓𝐒𝐀𝐏𝐏</a>
+                    <button class="contact-btn copy-btn click-sound" onclick="copyNumber()"><i class="fas fa-copy"></i>𝐂𝐎𝐏𝐘 𝐍𝐔𝐌</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== إحصائيات (3 فقط) ========== -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card glass-card click-sound"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-number" id="yearsExp">2</div><div class="stat-label">2 𝐘𝐄𝐀𝐑𝐒</div><div class="stat-desc">𝐅𝐑𝐎𝐌 2026 𝐓𝐎𝐃𝐀𝐘</div></div>
+                <div class="stat-card glass-card click-sound"><div class="stat-icon"><i class="fas fa-code-branch"></i></div><div class="stat-number" id="projectsCount">0</div><div class="stat-label">𝐅𝐔𝐋𝐋 𝐏𝐑𝐎𝐉𝐄𝐂𝐓𝐒</div><div class="stat-desc">𝐁𝐎𝐓𝐒 𝐀𝐍𝐃 𝐖𝐄𝐁</div></div>
+                <div class="stat-card glass-card click-sound"><div class="stat-icon"><i class="fas fa-robot"></i></div><div class="stat-number" id="botsCount">0</div><div class="stat-label">𝐃𝐄𝐕 𝐁𝐎𝐓𝐒</div><div class="stat-desc">𝐅𝐎𝐑 𝐖𝐇𝐀𝐓𝐒𝐀𝐏𝐏</div></div>
+            </div>
+        </section>
+
+        <!-- ========== المهارات (JS - Node.js - Python) ========== -->
+        <section class="skills-section">
+            <div class="section-header"><h2 class="section-title"><i class="fas fa-code"></i> 𝐌𝐘 𝐒𝐊𝐈𝐋𝐋𝐒</h2><div class="title-line"></div><p class="section-desc"></p></div>
+            <div class="skills-grid">
+                <div class="skill-card glass-card click-sound"><div class="skill-icon"><i class="fab fa-js"></i></div><h3>JavaScript</h3><div class="skill-bar"><div class="skill-progress" data-progress="92"></div></div><span>92%</span><div class="skill-desc">𝐢𝐓𝐒 𝐌𝐘 𝐋𝐎𝐕𝐄</div></div>
+                <div class="skill-card glass-card click-sound"><div class="skill-icon"><i class="fab fa-node-js"></i></div><h3>Node.js</h3><div class="skill-bar"><div class="skill-progress" data-progress="88"></div></div><span>88%</span><div class="skill-desc">𝐁𝐎𝐓𝐒</div></div>
+                <div class="skill-card glass-card click-sound"><div class="skill-icon"><i class="fab fa-python"></i></div><h3>Python</h3><div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div><span>75%</span><div class="skill-desc">𝐒𝐂𝐑𝐈𝐏𝐓𝐒</div></div>
+            </div>
+        </section>
+
+        <!-- ========== الخدمات (تطوير بوتات + إنشاء مواقع) ========== -->
+        <section class="services-section">
+            <div class="section-header"><h2 class="section-title"><i class="fas fa-cogs"></i> 𝐌𝐘 𝐒𝐄𝐑𝐕𝐈𝐂𝐄𝐒</h2><div class="title-line"></div><p class="section-desc">احترافية في تطوير البوتات والمواقع</p></div>
+            <div class="services-grid">
+                <div class="service-card glass-card click-sound">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>تطوير بوتات واتساب</h3>
+                    <p>بوتات حسب الطلب، بأوامر مخصصة، أنظمة رفع، حماية، وأوامر ترفيهية وإدارية</p>
+                    <div class="service-tag">تسليم خلال أيام</div>
+                </div>
+                <div class="service-card glass-card click-sound">
+                    <i class="fas fa-code"></i>
+                    <h3>إنشاء مواقع وتطبيقات ويب</h3>
+                    <p>مواقع شخصية، لوحات تحكم، متاجر إلكترونية، بتصميمات عصرية ومتجاوبة</p>
+                    <div class="service-tag">تصميم احترافي</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== أبرز المشاريع (بحر بوت و ريم بوت) ========== -->
+        <section class="projects-section">
+            <div class="section-header"><h2 class="section-title"><i class="fas fa-folder-open"></i> 𝐌𝐘 𝐏𝐑𝐎𝐉𝐄𝐂𝐓𝐒</h2><div class="title-line"></div><p class="section-desc">بوتات جاهزة</p></div>
+            <div class="projects-grid">
+                <div class="project-card glass-card click-sound">
+                    <div class="project-icon"><i class="fas fa-robot"></i></div>
+                    <h3>𝐁𝟕𝐑 𝐁𝐎𝐓</h3>
+                    <p>بوت متكامل بـ 400+ أمر، حماية فائقة، نظام رفع متكامل، أوامر ترفيهية وإدارية</p>
+                    <div class="project-tags"><span>جاهز</span><span>متكامل</span><span></span></div>
+                </div>
+                <div class="project-card glass-card click-sound">
+                    <div class="project-icon"><i class="fas fa-robot"></i></div>
+                    <h3>𝐑𝐄𝐌 𝐁𝐎𝐓</h3>
+                    <p>بوت متكامل بـ 300+ أمر، حماية متطورة، نظام رفع، أوامر تفاعلية وإدارية</p>
+                    <div class="project-tags"><span>جاهز</span><span>متكامل</span><span></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== الجروبات والقنوات ========== -->
+        <section class="links-section">
+            <div class="section-header"><h2 class="section-title"><i class="fab fa-whatsapp"></i> 𝐉𝐎𝐈𝐍 𝐆𝐑𝐎𝐔𝐏𝐒</h2><div class="title-line"></div><p class="section-desc">𝐣𝐨𝐢𝐧 𝐟𝐨𝐫 𝐚𝐥𝐥 𝐮𝐩𝐝𝐚𝐭𝐞</p></div>
+            <div class="links-grid">
+                <div class="link-card glass-card click-sound"><i class="fab fa-whatsapp"></i><div class="link-name"> 𝐏𝐀𝐈𝐑 𝐁𝐎𝐓</div><div class="link-sub">𝐆𝐑𝐎𝐔𝐏 1</div><div class="link-stats"><i class="fas fa-users"></i></div><a href="https://chat.whatsapp.com/CBnFjQ4hhl3DV4CPSIt9hf?s=cl&p=a&mlu=3" class="link-btn click-sound">𝐉𝐎𝐈𝐍<i class="fas fa-arrow-left"></i></a></div>
+                <div class="link-card glass-card click-sound"><i class="fab fa-whatsapp"></i><div class="link-name">⌗ 𝐑𝐄𝐌 • 𝐁𝐎𝐓</div><div class="link-sub">𝐂𝐇𝐀𝐍𝐍𝐄𝐋 𝐁𝟕𝐑</div><div class="link-stats"><i class="fas fa-users"></i></div><a href="https://whatsapp.com/channel/0029Va8Y2DcLY6dENF4Jry0u" class="link-btn click-sound">𝐉𝐎𝐈𝐍<i class="fas fa-arrow-left"></i></a></div>
+                <div class="link-card glass-card click-sound"><i class="fab fa-whatsapp"></i><div class="link-name">𝐂𝐎𝐌𝐌𝐔𝐍𝐈𝐓𝐘 𝐇𝐘𝐏</div><div class="link-sub">𝐀𝐋𝐋 𝐆𝐑𝐎𝐔𝐏𝐒 𝐇𝐄𝐑𝐄</div><div class="link-stats"><i class="fas fa-bell"></i></div><a href="https://chat.whatsapp.com/I0doo27epsCJJGiqt36hrC" class="link-btn click-sound" id="channelLink">𝐉𝐎𝐈𝐍<i class="fas fa-arrow-left"></i></a></div>
+            </div>
+        </section>
+
+        <!-- ========== قسم التواصل السريع ========== -->
+        <section class="contact-section">
+            <div class="contact-card glass-card">
+                <div class="contact-card-glow"></div>
+                <h3><i class="fas fa-paper-plane"></i> 𝐒𝐄𝐍𝐃 𝐌𝐄 ?</h3>
+                <p>𝐐𝐔𝐄𝐒𝐓𝐈𝐎𝐍 𝐀𝐁𝐎𝐔𝐓 𝐀𝐍𝐘𝐓𝐇𝐈𝐍𝐆</p>
+                <div class="contact-quick"><div class="quick-info"><i class="fab fa-whatsapp"></i> +212 726-315195</div><div class="quick-info"><i class="far fa-clock"></i> 𝐒𝐄𝐍𝐃 𝐀𝐍𝐃 𝐖𝐀𝐈𝐓 𝐑𝐄𝐏𝐋𝐘</div></div>
+                <a href="https://wa.me/972599351264" class="contact-big-btn click-sound"><i class="fab fa-whatsapp"></i><span>WHATSAPP SUPPORT</span><i class="fas fa-arrow-left"></i></a>
+            </div>
+        </section>
+
+        <!-- ========== الفوتر ========== -->
+        <footer class="cyber-footer">
+            <div class="footer-content">
+                <div class="footer-logo"> 𝐁𝟕𝐑 • 𝐅𝐔𝐋𝐋 𝐒𝐓𝐔𝐂𝐊 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑</div>
+<div class="footer-social">
+    <a href="https://wa.me/212726315195" class="social-link click-sound" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://t.me/i0_EZ" class="social-link click-sound" target="_blank"><i class="fab fa-telegram"></i></a>
+    <a href="https://github.com/B7R-V" class="social-link click-sound" target="_blank"><i class="fab fa-github"></i></a>
+</div>
+                <p class="footer-copy">© 2026 • 𝐁𝟕𝐑 𝐃𝐄𝐕 </p>
+                <p class="footer-copy">CREDITS FULL FOR B7R</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function copyNumber() {
+            navigator.clipboard.writeText("212726315195");
+            showToast("✅");
+        }
+        function showToast(msg) {
+            let toast = document.createElement('div');
+            toast.className = 'toast-msg';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function animateNumber(element, start, end, duration) {
+            let startTime = null;
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                let progress = Math.min((timestamp - startTime) / duration, 1);
+                element.innerText = Math.floor(progress * (end - start) + start);
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        window.onload = () => {
+            animateNumber(document.getElementById('yearsExp'), 0, 2, 1500);
+            animateNumber(document.getElementById('projectsCount'), 0, 15, 1500);
+            animateNumber(document.getElementById('botsCount'), 0, 8, 1500);
+            document.querySelectorAll('.skill-progress').forEach(bar => {
+                let progress = bar.getAttribute('data-progress');
+                bar.style.width = progress + '%';
+            });
+        };
+
+        const clickSound = document.getElementById('clickSound');
+        function playClickAndPress(e) {
+            if (clickSound) {
+                clickSound.currentTime = 0;
+                clickSound.play().catch(err => console.log("الصوت لم يعمل:", err));
+            }
+            let targetEl = e.target.closest('.click-sound');
+            if (targetEl) {
+                targetEl.classList.add('press-effect');
+                setTimeout(() => targetEl.classList.remove('press-effect'), 150);
+            }
+        }
+        document.querySelectorAll('.click-sound').forEach(el => {
+            el.addEventListener('click', playClickAndPress);
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            .press-effect {
+                transform: scale(0.97) !important;
+                transition: transform 0.08s ease-out !important;
+            }
+            .skill-card, .service-card, .project-card, .stat-card, .badge, .link-card, .contact-btn, .social-link, .link-btn {
+                transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
